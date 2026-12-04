@@ -1,9 +1,9 @@
 {
  "schemaVersion": 2,
- "dataVersion": 2026120322,
- "date": "2026-12-03",
- "generatedUtc": "2026-12-03T22:26:17Z",
- "file": "forecast-2026-12-03.bin",
+ "dataVersion": 2026120411,
+ "date": "2026-12-04",
+ "generatedUtc": "2026-12-04T11:46:05Z",
+ "file": "forecast-2026-12-04.bin",
  "layout": "uint8 score 0-100 (percentile x season weight), [group][day][cell], cells as in grid.json",
  "groups": [
   "vrganj",
@@ -12,31 +12,21 @@
   "smrcak"
  ],
  "days": [
-  "2026-12-03",
   "2026-12-04",
   "2026-12-05",
   "2026-12-06",
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
- "ecmwfRun": "2026-12-03T00Z",
- "iconRun": "2026-12-03T00Z",
+ "ecmwfRun": "2026-12-04T00Z",
+ "iconRun": null,
  "sources": {
-  "2026-11-26": [
-   "era5land",
-   "era5land",
-   "ecmwf_an"
-  ],
-  "2026-11-27": [
-   "ecmwf_an",
-   "ecmwf_an",
-   "ecmwf_an"
-  ],
   "2026-11-28": [
-   "ecmwf_an",
-   "ecmwf_an",
+   "era5land",
+   "era5land",
    "ecmwf_an"
   ],
   "2026-11-29": [
@@ -60,28 +50,28 @@
    "ecmwf_an"
   ],
   "2026-12-03": [
-   "icon_fc",
-   "icon_fc",
-   "ecmwf_fc"
+   "ecmwf_an",
+   "ecmwf_an",
+   "ecmwf_an"
   ],
   "2026-12-04": [
-   "icon_fc",
-   "icon_fc",
+   "ecmwf_fc",
+   "ecmwf_fc",
    "ecmwf_fc"
   ],
   "2026-12-05": [
-   "icon_fc",
-   "icon_fc",
+   "ecmwf_fc",
+   "ecmwf_fc",
    "ecmwf_fc"
   ],
   "2026-12-06": [
-   "icon_fc",
-   "icon_fc",
+   "ecmwf_fc",
+   "ecmwf_fc",
    "ecmwf_fc"
   ],
   "2026-12-07": [
-   "icon_fc",
-   "icon_fc",
+   "ecmwf_fc",
+   "ecmwf_fc",
    "ecmwf_fc"
   ],
   "2026-12-08": [
@@ -98,19 +88,24 @@
    "ecmwf_fc",
    "ecmwf_fc",
    "ecmwf_fc"
+  ],
+  "2026-12-11": [
+   "ecmwf_fc",
+   "ecmwf_fc",
+   "ecmwf_fc"
   ]
  },
  "imergScaled": false,
- "era5landLagDays": 6,
+ "era5landLagDays": 5,
  "attribution": "Contains modified Copernicus Climate Change Service information (ERA5-Land, ERA5); DWD ICON-EU (CC BY 4.0); ECMWF open data (CC BY 4.0).",
  "rain": {
-  "file": "rain-2026-12-03.bin",
+  "file": "rain-2026-12-04.bin",
   "periods": [
    7,
    14
   ],
-  "endDay": "2026-12-02",
-  "estimatedFrom": "2026-11-27",
+  "endDay": "2026-12-03",
+  "estimatedFrom": "2026-11-29",
   "layout": "uint16 LE, tenths of mm, [period][cell]"
  }
 }
