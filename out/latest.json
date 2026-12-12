@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "dataVersion": 2026121112,
- "date": "2026-12-11",
- "generatedUtc": "2026-12-11T12:07:15Z",
- "file": "forecast-2026-12-11.bin",
+ "dataVersion": 2026121212,
+ "date": "2026-12-12",
+ "generatedUtc": "2026-12-12T12:25:51Z",
+ "file": "forecast-2026-12-12.bin",
  "layout": "uint8 score 0-100 (percentile x season weight), [group][day][cell], cells as in grid.json",
  "groups": [
   "vrganj",
@@ -12,31 +12,21 @@
   "smrcak"
  ],
  "days": [
-  "2026-12-11",
   "2026-12-12",
   "2026-12-13",
   "2026-12-14",
   "2026-12-15",
   "2026-12-16",
   "2026-12-17",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-19"
  ],
- "ecmwfRun": "2026-12-11T00Z",
+ "ecmwfRun": "2026-12-12T00Z",
  "iconRun": null,
  "sources": {
-  "2026-12-04": [
-   "era5land",
-   "era5land",
-   "ecmwf_an"
-  ],
-  "2026-12-05": [
-   "era5",
-   "ecmwf_an",
-   "ecmwf_an"
-  ],
   "2026-12-06": [
-   "imerg_late",
-   "ecmwf_an",
+   "era5land",
+   "era5land",
    "ecmwf_an"
   ],
   "2026-12-07": [
@@ -55,14 +45,14 @@
    "ecmwf_an"
   ],
   "2026-12-10": [
-   "imerg_early",
+   "imerg_late",
    "ecmwf_an",
    "ecmwf_an"
   ],
   "2026-12-11": [
-   "ecmwf_fc",
-   "ecmwf_fc",
-   "ecmwf_fc"
+   "imerg_early",
+   "ecmwf_an",
+   "ecmwf_an"
   ],
   "2026-12-12": [
    "ecmwf_fc",
@@ -98,9 +88,14 @@
    "ecmwf_fc",
    "ecmwf_fc",
    "ecmwf_fc"
+  ],
+  "2026-12-19": [
+   "ecmwf_fc",
+   "ecmwf_fc",
+   "ecmwf_fc"
   ]
  },
  "imergScaled": true,
- "era5landLagDays": 6,
+ "era5landLagDays": 5,
  "attribution": "Contains modified Copernicus Climate Change Service information (ERA5-Land); NASA GPM IMERG; DWD ICON-EU (CC BY 4.0); ECMWF open data (CC BY 4.0)."
 }
