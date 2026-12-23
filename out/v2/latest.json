@@ -1,9 +1,9 @@
 {
  "schemaVersion": 2,
- "dataVersion": 2026122204,
- "date": "2026-12-22",
- "generatedUtc": "2026-12-22T04:07:09Z",
- "file": "forecast-2026-12-22.bin",
+ "dataVersion": 2026122303,
+ "date": "2026-12-23",
+ "generatedUtc": "2026-12-23T03:40:46Z",
+ "file": "forecast-2026-12-23.bin",
  "layout": "uint8 score 0-100 (percentile x season weight), [group][day][cell], cells as in grid.json",
  "groups": [
   "vrganj",
@@ -12,16 +12,16 @@
   "smrcak"
  ],
  "days": [
-  "2026-12-22",
   "2026-12-23",
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
-  "2026-12-29"
+  "2026-12-29",
+  "2026-12-30"
  ],
- "ecmwfRun": "2026-12-21T12Z",
+ "ecmwfRun": "2026-12-22T12Z",
  "iconRun": null,
  "sources": {
   "2026-12-16": [
@@ -55,9 +55,9 @@
    "ecmwf_an"
   ],
   "2026-12-22": [
-   "ecmwf_fc",
-   "ecmwf_fc",
-   "ecmwf_fc"
+   "ecmwf_an",
+   "ecmwf_an",
+   "ecmwf_an"
   ],
   "2026-12-23": [
    "ecmwf_fc",
@@ -93,18 +93,23 @@
    "ecmwf_fc",
    "ecmwf_fc",
    "ecmwf_fc"
+  ],
+  "2026-12-30": [
+   "ecmwf_fc",
+   "ecmwf_fc",
+   "ecmwf_fc"
   ]
  },
  "imergScaled": false,
- "era5landLagDays": 5,
+ "era5landLagDays": 6,
  "attribution": "Contains modified Copernicus Climate Change Service information (ERA5-Land, ERA5); DWD ICON-EU (CC BY 4.0); ECMWF open data (CC BY 4.0).",
  "rain": {
-  "file": "rain-2026-12-22.bin",
+  "file": "rain-2026-12-23.bin",
   "periods": [
    7,
    14
   ],
-  "endDay": "2026-12-21",
+  "endDay": "2026-12-22",
   "estimatedFrom": "2026-12-17",
   "layout": "uint16 LE, tenths of mm, [period][cell]"
  }
