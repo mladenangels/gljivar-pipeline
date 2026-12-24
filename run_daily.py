@@ -35,6 +35,7 @@ import era5  # noqa: E402
 import era5land  # noqa: E402
 import forecast as F  # noqa: E402
 import grid as G  # noqa: E402
+import health  # noqa: E402
 import imerg  # noqa: E402
 
 SCHEMA = C.SCHEMA
@@ -257,6 +258,8 @@ def main(today):
         log(f"ICON-EU run {icon_run:%Y-%m-%d %H}z")
     except Exception as e:
         log(f"ICON-EU failed, ECMWF only: {str(e)[:160]}")
+    if not C.V2:  # the v2 run asks the same server minutes later
+        health.report("ICON-EU", icon_run is not None, today, log)
 
     log("ECMWF forecast")
     run = F.ecmwf_latest_run()

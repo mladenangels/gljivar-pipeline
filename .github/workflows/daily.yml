@@ -6,16 +6,28 @@ on:
     # time. Nothing new is computable overnight (DWD finishes ICON-EU 00z around 03z, ECMWF
     # open data reaches +192 h around 07z), so the night run uses the previous 12z runs.
     #
-    # One run a day (2026-10-25): three runs used up the 2000 free Actions minutes of this
-    # private repo. 23:10 UTC is already the next Croatian day (00:10 CET / 01:10 CEST), so
-    # the run publishes tomorrow's date even when GitHub is punctual; it has been starting
-    # 2-5 hours late, which still puts the forecast on the server before dawn.
+    # 23:10 UTC is already the next Croatian day (00:10 CET / 01:10 CEST), so the run
+    # publishes tomorrow's date even when GitHub is punctual.
+    #
+    # GitHub often starts scheduled runs hours late (13 of the first 24 days of December 2026
+    # were published after 08:00), so there are several chances a night. The first to start
+    # does the work; the "gate" job stops the others within seconds (published.py). The repo
+    # is public, so the minutes are free. gljivar-watch on Mladen's Mac starts a run and
+    # sends a Telegram message if none of them has published by morning.
     - cron: "10 23 * * *"
+    - cron: "40 0 * * *"
+    - cron: "10 2 * * *"
+    - cron: "40 3 * * *"
+    - cron: "20 6 * * *"
   workflow_dispatch:
     inputs:
       date:
         description: "Run date YYYY-MM-DD (empty = today UTC)"
         required: false
+      unless_published:
+        description: "Skip when today's forecast is already on the server"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,12 +37,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # a queued run must see what the run before it committed
+      - id: check
+        # A manual run always computes, unless it asks for the check.
+        run: |
+          needed=true
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.unless_published }}" = "true" ]; then
+            [ "$(python3 published.py)" = "yes" ] && needed=false
+          fi
+          echo "needed=$needed" | tee -a "$GITHUB_OUTPUT"
+
   run:
+    needs: gate
+    if: needs.gate.outputs.needed == 'true'
     runs-on: ubuntu-latest
     # a healthy run (v1 + v2) takes ~15 min; each CDS request gives up after 6 min (cds.py)
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # a queued run must see what the run before it committed
 
       - uses: actions/setup-python@v5
         with:

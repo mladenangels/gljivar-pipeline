@@ -14,7 +14,7 @@ class _Timeout(BaseException):  # not Exception: cdsapi's own retry loops must n
     pass
 
 
-def retrieve(dataset, req, target, label):
+def retrieve(dataset, req, target, label, budget=BUDGET):
     """Download `dataset` to `target` (via a .part file, replacing an older target)."""
     import cdsapi
 
@@ -23,7 +23,7 @@ def retrieve(dataset, req, target, label):
 
     tmp = target.with_suffix(".part")
     old = signal.signal(signal.SIGALRM, alarm)
-    signal.alarm(BUDGET)
+    signal.alarm(budget)
     err = None
     try:
         for k in range(4):
@@ -35,7 +35,7 @@ def retrieve(dataset, req, target, label):
                 err = e
                 time.sleep(30 * (k + 1))
     except _Timeout:
-        err = f"no result within {BUDGET // 60} min (CDS queue)"
+        err = f"no result within {budget // 60} min (CDS queue)"
     finally:
         signal.alarm(0)
         signal.signal(signal.SIGALRM, old)

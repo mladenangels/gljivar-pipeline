@@ -14,6 +14,11 @@ import cds
 import config as C
 
 
+# Since November 2026 no dew request has come back within the 6 minutes cds.py allows, in
+# either run of the day. The ECMWF fields cover for it, so ask briefly and only once a day.
+BUDGET = 2 * 60
+
+
 def _month_file(y, m):
     return C.CACHE / f"era5_dd_{C.GRID_TAG}_{y}{m:02d}.nc"
 
@@ -26,7 +31,14 @@ def _download(y, m, target):
            "time": ["00:00", "06:00"],
            "area": C.cds_area(0.3),
            "data_format": "netcdf", "download_format": "unarchived"}
-    cds.retrieve("reanalysis-era5-single-levels", req, target, f"ERA5 dew {y}-{m:02d}")
+    gave_up = C.CACHE / f"dew_gave_up_{pd.Timestamp.now('UTC'):%Y-%m-%d}"  # cache/*.nc only is kept between runs
+    if gave_up.exists():
+        raise RuntimeError("ERA5 dew: CDS queue already timed out today")
+    try:
+        cds.retrieve("reanalysis-era5-single-levels", req, target, f"ERA5 dew {y}-{m:02d}", BUDGET)
+    except RuntimeError:
+        gave_up.touch()
+        raise
 
 
 def _load(path):
