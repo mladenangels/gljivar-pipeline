@@ -106,6 +106,16 @@ def _icon_mesh(run):
     return to_grid
 
 
+def _icon_ready(var, run):
+    for attempt in range(4):
+        try:
+            return requests.head(_icon_url(var, run, ICON_MAX_STEP), timeout=60).status_code == 200
+        except requests.RequestException:
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
+
+
 def icon_latest_run(now=None):
     """Newest ICON-EU 00z/12z run whose +120 h fields are already published.
 
@@ -120,7 +130,7 @@ def icon_latest_run(now=None):
         if run > now:
             continue
         # both fields: DWD uploads them side by side, either one can be the last to finish
-        if all(requests.head(_icon_url(v, run, ICON_MAX_STEP), timeout=60).status_code == 200
+        if all(_icon_ready(v, run)
                for v in ("tot_prec", "t_2m")):
             return run
     raise FileNotFoundError("no complete ICON-EU run on opendata.dwd.de")

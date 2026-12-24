@@ -257,6 +257,7 @@ def main(today):
             save(d, "icon_fc", rain=r, temp=t)
         log(f"ICON-EU run {icon_run:%Y-%m-%d %H}z")
     except Exception as e:
+        icon_run = None  # found but not usable: must not count as "the source works"
         log(f"ICON-EU failed, ECMWF only: {str(e)[:160]}")
     if not C.V2:  # the v2 run asks the same server minutes later
         health.report("ICON-EU", icon_run is not None, today, log)

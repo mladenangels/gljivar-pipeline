@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Run date YYYY-MM-DD (empty = today UTC)"
+        description: "Run date YYYY-MM-DD (empty = today in Zagreb)"
         required: false
       unless_published:
         description: "Skip when today's forecast is already on the server"
@@ -174,7 +174,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python notify.py "Gljivar: v2 (9 zemalja, data/v2) NIJE objavljen ($(date -u +%F)); v1 je objavljen. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python notify.py "Gljivar: v2 (9 zemalja, data/v2) NIJE objavljen ($(TZ=Europe/Zagreb date +%F)); v1 je objavljen. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Telegram on failure
         if: failure()
@@ -182,4 +182,4 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python notify.py "Gljivar: dnevni izračun NIJE uspio ($(date -u +%F)). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python notify.py "Gljivar: dnevni izračun NIJE uspio ($(TZ=Europe/Zagreb date +%F)). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
