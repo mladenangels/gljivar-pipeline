@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "dataVersion": 2026122403,
+ "dataVersion": 2026122422,
  "date": "2026-12-24",
- "generatedUtc": "2026-12-24T03:20:31Z",
+ "generatedUtc": "2026-12-24T22:25:56Z",
  "file": "forecast-2026-12-24.bin",
  "layout": "uint8 score 0-100 (percentile x season weight), [group][day][cell], cells as in grid.json",
  "groups": [
@@ -21,8 +21,8 @@
   "2026-12-30",
   "2026-12-31"
  ],
- "ecmwfRun": "2026-12-23T12Z",
- "iconRun": null,
+ "ecmwfRun": "2026-12-24T00Z",
+ "iconRun": "2026-12-24T12Z",
  "sources": {
   "2026-12-18": [
    "era5land",
@@ -50,7 +50,7 @@
    "ecmwf_an"
   ],
   "2026-12-23": [
-   "ecmwf_an",
+   "imerg_late",
    "ecmwf_an",
    "ecmwf_an"
   ],
