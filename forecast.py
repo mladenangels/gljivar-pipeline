@@ -10,6 +10,8 @@ Every field matches ERA5-Land's definitions:
   temp  = mean of 00/06/12/18 UTC (deg C), shifted to ERA5-Land elevation at 6.5 K/km
   dd    = night dewpoint depression, t2m - d2m at 00 and 06 UTC (deg C), ECMWF only (see dew.py)
 """
+import time
+
 import numpy as np
 import pandas as pd
 import requests
@@ -52,12 +54,19 @@ def _icon_file(var, run, step):
     run = pd.Timestamp(run)
     target = C.CACHE / f"icon-eu_{run:%Y%m%d%H}_{step:03d}_{var.upper()}.grib2"
     if not target.exists():
-        r = requests.get(_icon_url(var, run, step), timeout=120)
-        if r.status_code == 404:
-            raise FileNotFoundError(target.name)
-        r.raise_for_status()
-        if r.content[:4] != b"GRIB" or r.content[-4:] != b"7777":
-            raise ValueError(f"{target.name}: not a complete GRIB file")
+        for attempt in range(4):  # DWD drops a connection now and then (first run, 2026-12-24)
+            try:
+                r = requests.get(_icon_url(var, run, step), timeout=60)
+                if r.status_code == 404:
+                    raise FileNotFoundError(target.name)
+                r.raise_for_status()
+                if r.content[:4] != b"GRIB" or r.content[-4:] != b"7777":
+                    raise ValueError(f"{target.name}: not a complete GRIB file")
+                break
+            except (requests.RequestException, ValueError):
+                if attempt == 3:
+                    raise
+                time.sleep(5 * (attempt + 1))
         C.CACHE.mkdir(parents=True, exist_ok=True)
         target.write_bytes(r.content)
     return target
