@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "dataVersion": 2026122422,
- "date": "2026-12-24",
- "generatedUtc": "2026-12-24T22:25:56Z",
- "file": "forecast-2026-12-24.bin",
+ "dataVersion": 2026122503,
+ "date": "2026-12-25",
+ "generatedUtc": "2026-12-25T03:23:07Z",
+ "file": "forecast-2026-12-25.bin",
  "layout": "uint8 score 0-100 (percentile x season weight), [group][day][cell], cells as in grid.json",
  "groups": [
   "vrganj",
@@ -12,17 +12,17 @@
   "smrcak"
  ],
  "days": [
-  "2026-12-24",
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
- "ecmwfRun": "2026-12-24T00Z",
- "iconRun": "2026-12-24T12Z",
+ "ecmwfRun": "2026-12-24T12Z",
+ "iconRun": "2026-12-25T00Z",
  "sources": {
   "2026-12-18": [
    "era5land",
@@ -55,33 +55,33 @@
    "ecmwf_an"
   ],
   "2026-12-24": [
-   "ecmwf_fc",
-   "ecmwf_fc",
-   "ecmwf_fc"
+   "ecmwf_an",
+   "ecmwf_an",
+   "ecmwf_an"
   ],
   "2026-12-25": [
-   "ecmwf_fc",
-   "ecmwf_fc",
+   "icon_fc",
+   "icon_fc",
    "ecmwf_fc"
   ],
   "2026-12-26": [
-   "ecmwf_fc",
-   "ecmwf_fc",
+   "icon_fc",
+   "icon_fc",
    "ecmwf_fc"
   ],
   "2026-12-27": [
-   "ecmwf_fc",
-   "ecmwf_fc",
+   "icon_fc",
+   "icon_fc",
    "ecmwf_fc"
   ],
   "2026-12-28": [
-   "ecmwf_fc",
-   "ecmwf_fc",
+   "icon_fc",
+   "icon_fc",
    "ecmwf_fc"
   ],
   "2026-12-29": [
-   "ecmwf_fc",
-   "ecmwf_fc",
+   "icon_fc",
+   "icon_fc",
    "ecmwf_fc"
   ],
   "2026-12-30": [
@@ -93,9 +93,14 @@
    "ecmwf_fc",
    "ecmwf_fc",
    "ecmwf_fc"
+  ],
+  "2027-01-01": [
+   "ecmwf_fc",
+   "ecmwf_fc",
+   "ecmwf_fc"
   ]
  },
  "imergScaled": true,
- "era5landLagDays": 5,
+ "era5landLagDays": 6,
  "attribution": "Contains modified Copernicus Climate Change Service information (ERA5-Land); NASA GPM IMERG; DWD ICON-EU (CC BY 4.0); ECMWF open data (CC BY 4.0)."
 }
