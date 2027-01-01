@@ -1,9 +1,9 @@
 {
  "schemaVersion": 2,
- "dataVersion": 2026123103,
- "date": "2026-12-31",
- "generatedUtc": "2026-12-31T03:53:59Z",
- "file": "forecast-2026-12-31.bin",
+ "dataVersion": 2027010103,
+ "date": "2027-01-01",
+ "generatedUtc": "2027-01-01T03:49:57Z",
+ "file": "forecast-2027-01-01.bin",
  "layout": "uint8 score 0-100 (percentile x season weight), [group][day][cell], cells as in grid.json",
  "groups": [
   "vrganj",
@@ -12,31 +12,21 @@
   "smrcak"
  ],
  "days": [
-  "2026-12-31",
   "2027-01-01",
   "2027-01-02",
   "2027-01-03",
   "2027-01-04",
   "2027-01-05",
   "2027-01-06",
-  "2027-01-07"
+  "2027-01-07",
+  "2027-01-08"
  ],
- "ecmwfRun": "2026-12-30T12Z",
- "iconRun": "2026-12-31T00Z",
+ "ecmwfRun": "2026-12-31T12Z",
+ "iconRun": "2027-01-01T00Z",
  "sources": {
-  "2026-12-24": [
-   "era5land",
-   "era5land",
-   "ecmwf_an"
-  ],
-  "2026-12-25": [
-   "ecmwf_an",
-   "ecmwf_an",
-   "ecmwf_an"
-  ],
   "2026-12-26": [
-   "ecmwf_an",
-   "ecmwf_an",
+   "era5land",
+   "era5land",
    "ecmwf_an"
   ],
   "2026-12-27": [
@@ -60,9 +50,9 @@
    "ecmwf_an"
   ],
   "2026-12-31": [
-   "icon_fc",
-   "icon_fc",
-   "ecmwf_fc"
+   "ecmwf_an",
+   "ecmwf_an",
+   "ecmwf_an"
   ],
   "2027-01-01": [
    "icon_fc",
@@ -85,8 +75,8 @@
    "ecmwf_fc"
   ],
   "2027-01-05": [
-   "ecmwf_fc",
-   "ecmwf_fc",
+   "icon_fc",
+   "icon_fc",
    "ecmwf_fc"
   ],
   "2027-01-06": [
@@ -98,19 +88,24 @@
    "ecmwf_fc",
    "ecmwf_fc",
    "ecmwf_fc"
+  ],
+  "2027-01-08": [
+   "ecmwf_fc",
+   "ecmwf_fc",
+   "ecmwf_fc"
   ]
  },
  "imergScaled": false,
- "era5landLagDays": 6,
+ "era5landLagDays": 5,
  "attribution": "Contains modified Copernicus Climate Change Service information (ERA5-Land, ERA5); DWD ICON-EU (CC BY 4.0); ECMWF open data (CC BY 4.0).",
  "rain": {
-  "file": "rain-2026-12-31.bin",
+  "file": "rain-2027-01-01.bin",
   "periods": [
    7,
    14
   ],
-  "endDay": "2026-12-30",
-  "estimatedFrom": "2026-12-25",
+  "endDay": "2026-12-31",
+  "estimatedFrom": "2026-12-27",
   "layout": "uint16 LE, tenths of mm, [period][cell]"
  }
 }
